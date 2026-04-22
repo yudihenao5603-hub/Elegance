@@ -1,0 +1,184 @@
+/* RESET GENERAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ESTILO GENERAL */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fff0f5;
+  color: #333;
+}
+
+/* ENCABEZADO */
+header {
+  background-color: #d63384;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* MENÚ */
+nav {
+  background-color: #f8d7e5;
+  padding: 10px;
+  display: flex;
+  justify-content: flex-start; /* ← Esto lo pone a la izquierda */
+}
+
+nav {
+  background-color: #f8d7e5;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+}
+
+
+
+nav a {
+  background-color: #f8d7e5;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: #333;
+  margin: 0 15px;
+  font-weight: bold;
+}
+
+nav a.carrito {
+  margin-left: auto; /* ← clave para mandarlo a la derecha */
+}
+
+nav a:hover {
+  color: #d63384;
+}
+
+/* SECCIONES */
+section {
+  padding: 20px;
+  text-align: center;
+}
+
+/* TÍTULOS */
+h2 {
+  color: #d63384;
+  margin-bottom: 15px;
+}
+
+/* CONTENEDOR DE PRODUCTOS */
+div {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* TARJETAS DE PRODUCTO */
+article {
+  width: 120px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 15px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* EFECTO HOVER PRODUCTO */
+article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* IMÁGENES */
+img {
+  max-width: 100%;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+/* ZOOM EN IMAGEN */
+img:hover {
+  transform: scale(1.05);
+}
+
+/* BOTONES */
+button {
+  background-color: #d63384;
+  color: white;
+  border: none;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* EFECTO BOTÓN */
+button:hover {
+  background-color: #a61e63;
+}
+
+/* PIE DE PÁGINA */
+footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+/* RESPONSIVE (CELULAR) */
+@media (max-width: 600px) {
+  div {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+.panel-carrito {
+  position: absolute;
+  top: 80px;
+  right: 10px;
+  width: 250px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 15px;
+  display: none; /* 🔴 ESTO lo oculta al inicio */
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.panel-contactos {
+  position: absolute;
+  top: 80px;
+  left: 10px;
+  width: 250px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 15px;
+  display: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.panel-sobre {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 15px;
+  display: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  text-align: center;
+}
+

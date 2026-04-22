@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de Lencería Elegance</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <h1>Tienda de Lencería Elegance</h1>
+    <p>Elegancia y comodidad para ti</p>
+  </header>
+
+  <div id="panel-sobre" class="panel-sobre">
+  <p>
+    En Tienda de Lencería Elegance nos dedicamos a resaltar la belleza, 
+    confianza y comodidad de cada mujer. Creemos que la lencería no solo 
+    es una prenda, sino una forma de expresar tu estilo y sentirte segura 
+    en cualquier momento.
+  </p>
+
+  <p>
+    Ofrecemos productos cuidadosamente seleccionados, con diseños modernos, 
+    elegantes y de alta calidad, pensados para adaptarse a diferentes gustos 
+    y ocasiones.
+  </p>
+</div>
+  
+
+  <!-- MENÚ -->
+  <nav>
+    <a href="#">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#" id="btnSobre">Sobre Nosotros</a>
+    <a href="#" class="carrito" onclick="toggleCarrito()">Carrito 🛒</a>
+    <a href="#" id="btnContacto">Contacto</a>
+
+  </nav>
+
+  <div id="panel-carrito" class="panel-carrito">
+  <h3>Carrito</h3>
+  <ul id="lista-carrito"></ul>
+  <p><strong>Total: $<span id="total">0</span></strong></p>
+  
+  
+</div>
+
+
+  </section>
+
+  <hr>
+
+  <!-- BANNER -->
+  <section>
+    <h2>Nueva Colección</h2>
+    <img src="multimedia/img/coleccion nueva.webp" alt="Banner de lencería">
+  </section>
+
+  <!-- PRODUCTOS -->
+    <section id="productos">
+  <h2>Productos</h2>
+
+    <div>
+      
+
+      <article>
+        <h3>Conjunto de Encaje</h3>
+        <img src="multimedia/img/producto 1.jpg" alt="">
+        <p>$50000</p>
+        <button onclick="agregarCarrito('Conjunto de Encaje', 50000)">Comprar</button>
+      </article>
+
+      <article>
+        <h3>Bralette Elegante</h3>
+        <img src="multimedia/img/producto 2.jpg" alt="">
+        <p>$65000</p>
+        <button onclick="agregarCarrito('Bralette Elegante', 65000)">Comprar</button>
+      </article>
+
+      <article>
+        <h3>Pijama Satinado</h3>
+        <img src="multimedia/img/producto 3.webp" alt="">
+        <p>$45000</p>
+        <button onclick="agregarCarrito('Pijama Satinado', 45000)">Comprar</button>
+      </article>
+
+      <article>
+        <h3>Babydoll Elegante</h3>
+        <img src="multimedia/img/producto 4.jpg" alt="">
+        <p>$70000</p>
+        <button onclick="agregarCarrito('Babydoll Elegante', 70000)">Comprar</button>
+      </article>
+
+      <article>
+        <h3>Lencería Sexy</h3>
+        <img src="multimedia/img/producto 5.jpg" alt="">
+        <p>$68000</p>
+        <button onclick="agregarCarrito('Lencería Sexy', 68000)">Comprar</button>
+      </article>
+      
+      <article>
+        <h3>Lencería Sexy</h3>
+        <img src="multimedia/img/producto 6.jpg" alt="">
+        <p>$55000</p>
+        <button onclick="agregarCarrito('Lencería Sexy', 55000)">Comprar</button>
+      </article>
+
+      
+      <article>
+        <h3>Lencería Sexy</h3>
+        <img src="multimedia/img/producto 7.jpg" alt="">
+        <p>$60000</p>
+        <button onclick="agregarCarrito('Lencería Sexy', 60000)">Comprar</button>
+      </article>
+
+    </div>
+
+  </section>
+
+  <hr>
+
+  <!-- CONTACTO -->
+  <section>
+   <div id="panel-contacto" class="panel-contactos">
+  <p>📧 contacto@elegance.com</p>
+  <p>📞 305 2789606</p>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <p>© 2026 TIENDA DE LENCERIAS ELEGANCE</p>
+    <p> DIRECCION: CARRERA24C#34B-08</p>
+    <P> CREADA POR: YUDY HENAO VERGARA </P>
+
+  </footer>
+
+  <!-- JAVASCRIPT DEL CARRITO -->
+  <script>
+    let total = 0;
+
+    function agregarCarrito(nombre, precio) {
+      const lista = document.getElementById("lista-carrito");
+
+      const item = document.createElement("li");
+      item.textContent = nombre + " - $" + precio;
+
+      lista.appendChild(item);
+
+      total += precio;
+      document.getElementById("total").textContent = total;
+    }
+
+      function toggleCarrito() {
+    const panel = document.getElementById("panel-carrito");
+
+    panel.style.display = (panel.style.display === "block") 
+      ? "none" 
+      : "block";
+  }
+
+     document.addEventListener("click", function(e) {
+    const panel = document.getElementById("panel-carrito");
+    const boton = document.querySelector(".carrito");
+
+    // Si el carrito está abierto y haces clic fuera → se cierra
+    if (
+      panel.style.display === "block" &&
+      !panel.contains(e.target) &&
+      !boton.contains(e.target)
+    ) {
+      panel.style.display = "none";
+    }
+  });
+
+// BOTÓN CONTACTO
+const btnContacto = document.getElementById("btnContacto");
+const panelContacto = document.getElementById("panel-contacto");
+
+btnContacto.addEventListener("click", function(e) {
+  e.preventDefault();
+
+  panelContacto.style.display =
+    panelContacto.style.display === "block" ? "none" : "block";
+});
+
+// CERRAR CONTACTO AL HACER CLICK FUERA
+document.addEventListener("click", function(e) {
+  if (
+    panelContacto.style.display === "block" &&
+    !panelContacto.contains(e.target) &&
+    !btnContacto.contains(e.target)
+  ) {
+    panelContacto.style.display = "none";
+  }
+});
+
+// BOTÓN SOBRE NOSOTROS
+const btnSobre = document.getElementById("btnSobre");
+const panelSobre = document.getElementById("panel-sobre");
+
+btnSobre.addEventListener("click", function(e) {
+  e.preventDefault();
+
+  panelSobre.style.display =
+    panelSobre.style.display === "block" ? "none" : "block";
+});
+
+// CERRAR AL HACER CLICK FUERA
+document.addEventListener("click", function(e) {
+  if (
+    panelSobre.style.display === "block" &&
+    !panelSobre.contains(e.target) &&
+    !btnSobre.contains(e.target)
+  ) {
+    panelSobre.style.display = "none";
+  }
+});
+  </script>
+
+</body>
+</html>
+   
